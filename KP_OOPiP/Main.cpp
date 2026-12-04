@@ -1,5 +1,5 @@
-#define NOMINMAX // windows.h иначе определяет макросы min/max
-#define WIN32_LEAN_AND_MEAN // и конфликтует с std::byte
+п»ї#define NOMINMAX // windows.h РёРЅР°С‡Рµ РѕРїСЂРµРґРµР»СЏРµС‚ РјР°РєСЂРѕСЃС‹ min/max
+#define WIN32_LEAN_AND_MEAN // Рё РєРѕРЅС„Р»РёРєС‚СѓРµС‚ СЃ std::byte
 #include <windows.h>
 
 #include <iostream>
@@ -18,28 +18,28 @@ int main() {
 
         if (!LoadEmployees(staff, EMPLOYEES_FILE)) {
             SaveEmployees(staff, EMPLOYEES_FILE);
-            cout << "Файл сотрудников не найден. Создан пустой список.\n\n";
+            cout << "Р¤Р°Р№Р» СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ РЅРµ РЅР°Р№РґРµРЅ. РЎРѕР·РґР°РЅ РїСѓСЃС‚РѕР№ СЃРїРёСЃРѕРє.\n\n";
         }
 
-        // Первый запуск (файла нет): администратор по умолчанию admin / admin123
+        // РџРµСЂРІС‹Р№ Р·Р°РїСѓСЃРє (С„Р°Р№Р»Р° РЅРµС‚): Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ admin / admin123
         if (!LoadUsers(users, USERS_FILE)) {
             users.push_back(User("admin", HashPassword("admin123", "admin"), 1));
             SaveUsers(users, USERS_FILE);
-            cout << "Файл пользователей не найден. Создан администратор: admin / admin123\n\n";
+            cout << "Р¤Р°Р№Р» РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№ РЅРµ РЅР°Р№РґРµРЅ. РЎРѕР·РґР°РЅ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ: admin / admin123\n\n";
         }
 
         int choice = 1;
         while (choice != 0) {
-            PrintMenu("СИСТЕМА РАСЧЁТА ЗАРПЛАТЫ",
-                { "1. Вход в систему", "2. Регистрация", "0. Выход из системы" });
-            choice = GetInt<int>("Выберите пункт: ", 0, 2);
+            PrintMenu("РЎРРЎРўР•РњРђ Р РђРЎР§РЃРўРђ Р—РђР РџР›РђРўР«",
+                { "1. Р’С…РѕРґ РІ СЃРёСЃС‚РµРјСѓ", "2. Р РµРіРёСЃС‚СЂР°С†РёСЏ", "0. Р’С‹С…РѕРґ РёР· СЃРёСЃС‚РµРјС‹" });
+            choice = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 2);
             cout << "\n";
 
             try {
                 if (choice == 1) {
                     int i = LoginUser(users);
                     if (i != -1) {
-                        cout << "\nДобро пожаловать, " << users[i].getLogin() << " ("
+                        cout << "\nР”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ, " << users[i].getLogin() << " ("
                             << RoleName(users[i].getRole()) << ")!\n\n";
                         if (users[i].getRole() == 1) AdminMenu(users, users[i].getLogin(), staff);
                         else UserMenu(users, i, staff);
@@ -53,17 +53,17 @@ int main() {
                 throw;
             }
             catch (const exception& e) {
-                cout << "\nОшибка: " << e.what() << "\n";
+                cout << "\nРћС€РёР±РєР°: " << e.what() << "\n";
             }
             cout << "\n";
         }
-        cout << "ББ!\n";
+        cout << "Р‘Р‘!\n";
     }
     catch (const InputEnded&) {
-        cout << "\nВвод завершён. Выход.\n";
+        cout << "\nР’РІРѕРґ Р·Р°РІРµСЂС€С‘РЅ. Р’С‹С…РѕРґ.\n";
     }
     catch (const exception& e) {
-        cout << "Ошибка: " << e.what() << "\n";
+        cout << "РћС€РёР±РєР°: " << e.what() << "\n";
         return 1;
     }
     return 0;

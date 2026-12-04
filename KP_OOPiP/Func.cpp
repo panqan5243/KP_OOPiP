@@ -1,4 +1,4 @@
-#include <cctype>
+п»ї#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <ctime>
@@ -14,16 +14,16 @@ using namespace std;
 
 namespace payroll {
 
-    // Память под статические поля выделяется здесь, один раз.
-    // Порог годового дохода и ставка доплаты - примерные значения, уточнить у преподавателя.
+    // РџР°РјСЏС‚СЊ РїРѕРґ СЃС‚Р°С‚РёС‡РµСЃРєРёРµ РїРѕР»СЏ РІС‹РґРµР»СЏРµС‚СЃСЏ Р·РґРµСЃСЊ, РѕРґРёРЅ СЂР°Р·.
+    // РџРѕСЂРѕРі РіРѕРґРѕРІРѕРіРѕ РґРѕС…РѕРґР° Рё СЃС‚Р°РІРєР° РґРѕРїР»Р°С‚С‹ - РїСЂРёРјРµСЂРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ, СѓС‚РѕС‡РЅРёС‚СЊ Сѓ РїСЂРµРїРѕРґР°РІР°С‚РµР»СЏ.
     int Employee::nextId_ = 1;
     double Employee::baseRate_ = 0.13;
     double Employee::highThreshold_ = 350000.1;
     double Employee::highRate_ = 0.12;
 
-    // ---------------- Ввод ----------------
+    // ---------------- Р’РІРѕРґ ----------------
 
-    // Если ввод закончился, бросаем InputEnded: иначе циклы повторного ввода зациклились бы навсегда
+    // Р•СЃР»Рё РІРІРѕРґ Р·Р°РєРѕРЅС‡РёР»СЃСЏ, Р±СЂРѕСЃР°РµРј InputEnded: РёРЅР°С‡Рµ С†РёРєР»С‹ РїРѕРІС‚РѕСЂРЅРѕРіРѕ РІРІРѕРґР° Р·Р°С†РёРєР»РёР»РёСЃСЊ Р±С‹ РЅР°РІСЃРµРіРґР°
     string ReadLine(const string& prompt) {
         cout << prompt;
         string s;
@@ -31,7 +31,7 @@ namespace payroll {
         return s;
     }
 
-    // ---------------- Вывод ----------------
+    // ---------------- Р’С‹РІРѕРґ ----------------
 
   
     void PrintMenu(const string& title, const vector<string>& items) {
@@ -42,7 +42,7 @@ namespace payroll {
         cout << string(40, '-') << "\n";
     }
 
-    string RoleName(int role) { return role == 1 ? "администратор" : "пользователь"; }
+    string RoleName(int role) { return role == 1 ? "Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ" : "РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ"; }
 
     string ToLower(const string& s) {
         string r = s;
@@ -67,28 +67,28 @@ namespace payroll {
         return os;
     }
 
-    // Сотрудники
+    // РЎРѕС‚СЂСѓРґРЅРёРєРё
 
     double Employee::calcTax(double monthlyGross) {
         double tax = monthlyGross * baseRate_;
         double annual = monthlyGross * 12;
         if (annual > highThreshold_) tax += (annual - highThreshold_) / 12 * highRate_;
-        return Round2(min(tax, monthlyGross));  // налог не может превышать начисление (при ставке 100%)
+        return Round2(min(tax, monthlyGross));  // РЅР°Р»РѕРі РЅРµ РјРѕР¶РµС‚ РїСЂРµРІС‹С€Р°С‚СЊ РЅР°С‡РёСЃР»РµРЅРёРµ (РїСЂРё СЃС‚Р°РІРєРµ 100%)
     }
 
     double Employee::tax() const { return calcTax(gross()); }
     double Employee::net() const { return Round2(gross() - tax()); }
 
-    // Разбор чисел из файла: всё поле должно быть числом
+    // Р Р°Р·Р±РѕСЂ С‡РёСЃРµР» РёР· С„Р°Р№Р»Р°: РІСЃС‘ РїРѕР»Рµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ С‡РёСЃР»РѕРј
     static int ParseInt(const string& s, const string& what) {
         try {
             size_t pos = 0;
             int v = stoi(s, &pos);
-            if (pos != s.size()) throw invalid_argument("лишние символы");
+            if (pos != s.size()) throw invalid_argument("Р»РёС€РЅРёРµ СЃРёРјРІРѕР»С‹");
             return v;
         }
         catch (const logic_error&) {
-            throw ValidationException("поле «" + what + "» должно быть целым числом");
+            throw ValidationException("РїРѕР»Рµ В«" + what + "В» РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ С†РµР»С‹Рј С‡РёСЃР»РѕРј");
         }
     }
 
@@ -98,11 +98,11 @@ namespace payroll {
         try {
             size_t pos = 0;
             double v = stod(s, &pos);
-            if (pos != s.size() || !isfinite(v)) throw invalid_argument("лишние символы");
+            if (pos != s.size() || !isfinite(v)) throw invalid_argument("Р»РёС€РЅРёРµ СЃРёРјРІРѕР»С‹");
             return v;
         }
         catch (const logic_error&) {
-            throw ValidationException("поле «" + what + "» должно быть числом");
+            throw ValidationException("РїРѕР»Рµ В«" + what + "В» РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ С‡РёСЃР»РѕРј");
         }
     }
 
@@ -131,13 +131,13 @@ namespace payroll {
         stringstream ss(line);
         string part;
         while (getline(ss, part, ';')) f.push_back(part);
-        if (!line.empty() && line.back() == ';') f.push_back("");  // getline не отдаёт пустое поле в конце
+        if (!line.empty() && line.back() == ';') f.push_back("");  // getline РЅРµ РѕС‚РґР°С‘С‚ РїСѓСЃС‚РѕРµ РїРѕР»Рµ РІ РєРѕРЅС†Рµ
 
         try {
-            if (f.size() < 6) throw ValidationException("слишком мало полей");
-            if (ParseInt(f[0], "тип") != e.typeCode()) throw ValidationException("тип записи не совпадает");
+            if (f.size() < 6) throw ValidationException("СЃР»РёС€РєРѕРј РјР°Р»Рѕ РїРѕР»РµР№");
+            if (ParseInt(f[0], "С‚РёРї") != e.typeCode()) throw ValidationException("С‚РёРї Р·Р°РїРёСЃРё РЅРµ СЃРѕРІРїР°РґР°РµС‚");
             int id = ParseInt(f[1], "ID");
-            if (id <= 0 || id > Employee::MaxId) throw ValidationException("ID вне допустимого диапазона");
+            if (id <= 0 || id > Employee::MaxId) throw ValidationException("ID РІРЅРµ РґРѕРїСѓСЃС‚РёРјРѕРіРѕ РґРёР°РїР°Р·РѕРЅР°");
             e.setName(f[2]);
             e.setDepartment(f[3]);
             e.setPosition(f[4]);
@@ -145,7 +145,7 @@ namespace payroll {
             e.setId(id);
         }
         catch (const exception&) {
-            is.setstate(ios::failbit);  // вызывающий проверяет поток
+            is.setstate(ios::failbit);  // РІС‹Р·С‹РІР°СЋС‰РёР№ РїСЂРѕРІРµСЂСЏРµС‚ РїРѕС‚РѕРє
         }
         return is;
     }
@@ -159,10 +159,10 @@ namespace payroll {
     }
 
     void SalariedEmployee::setExtraFields(const vector<string>& f) {
-        if (f.size() != 3) throw ValidationException("для типа «Рабочий» нужно 3 поля");
-        setSalary(ParseMoney(f[0], "Оклад"));
-        setBonus(ParseMoney(f[1], "Премия"));
-        setProjects(ParseInt(f[2], "Количество проектов"));
+        if (f.size() != 3) throw ValidationException("РґР»СЏ С‚РёРїР° В«Р Р°Р±РѕС‡РёР№В» РЅСѓР¶РЅРѕ 3 РїРѕР»СЏ");
+        setSalary(ParseMoney(f[0], "РћРєР»Р°Рґ"));
+        setBonus(ParseMoney(f[1], "РџСЂРµРјРёСЏ"));
+        setProjects(ParseInt(f[2], "РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕРµРєС‚РѕРІ"));
     }
 
     vector<string> HourlyEmployee::extraFields() const {
@@ -173,9 +173,9 @@ namespace payroll {
     }
 
     void HourlyEmployee::setExtraFields(const vector<string>& f) {
-        if (f.size() != 2) throw ValidationException("для типа «Рабочий по часам» нужно 2 поля");
-        setRate(ParseMoney(f[0], "Плата за час"));
-        setHours(ParseMoney(f[1], "Часов в неделю"));
+        if (f.size() != 2) throw ValidationException("РґР»СЏ С‚РёРїР° В«Р Р°Р±РѕС‡РёР№ РїРѕ С‡Р°СЃР°РјВ» РЅСѓР¶РЅРѕ 2 РїРѕР»СЏ");
+        setRate(ParseMoney(f[0], "РџР»Р°С‚Р° Р·Р° С‡Р°СЃ"));
+        setHours(ParseMoney(f[1], "Р§Р°СЃРѕРІ РІ РЅРµРґРµР»СЋ"));
     }
 
     vector<string> Manager::extraFields() const {
@@ -185,29 +185,29 @@ namespace payroll {
     }
 
     void Manager::setExtraFields(const vector<string>& f) {
-        if (f.size() != 4) throw ValidationException("для типа «Менеджер» нужно 4 поля");
+        if (f.size() != 4) throw ValidationException("РґР»СЏ С‚РёРїР° В«РњРµРЅРµРґР¶РµСЂВ» РЅСѓР¶РЅРѕ 4 РїРѕР»СЏ");
         SalariedEmployee::setExtraFields(vector<string>(f.begin(), f.begin() + 3));
-        setAllowance(ParseMoney(f[3], "Надбавка"));
+        setAllowance(ParseMoney(f[3], "РќР°РґР±Р°РІРєР°"));
     }
 
     unique_ptr<Employee> ParseEmployee(const string& line) {
         size_t p = line.find(';');
-        unique_ptr<Employee> e = EmployeeFactory::create(ParseInt(line.substr(0, p), "тип"));
+        unique_ptr<Employee> e = EmployeeFactory::create(ParseInt(line.substr(0, p), "С‚РёРї"));
         istringstream is(line);
         is >> *e;
-        if (is.fail()) throw runtime_error("неверная запись сотрудника: " + line);
+        if (is.fail()) throw runtime_error("РЅРµРІРµСЂРЅР°СЏ Р·Р°РїРёСЃСЊ СЃРѕС‚СЂСѓРґРЅРёРєР°: " + line);
         return e;
     }
 
-    // Столбцы: ID 4, ФИО 24, Отдел 12, Тип 16, Начислено 11, Налог 10, К выдаче 11 (между ними по 2 пробела)
+    // РЎС‚РѕР»Р±С†С‹: ID 4, Р¤РРћ 24, РћС‚РґРµР» 12, РўРёРї 16, РќР°С‡РёСЃР»РµРЅРѕ 11, РќР°Р»РѕРі 10, Рљ РІС‹РґР°С‡Рµ 11 (РјРµР¶РґСѓ РЅРёРјРё РїРѕ 2 РїСЂРѕР±РµР»Р°)
     void PrintTable(const vector<Employee*>& list, ostream& os) {
         if (list.empty()) {
-            os << "Записей нет.\n";
+            os << "Р—Р°РїРёСЃРµР№ РЅРµС‚.\n";
             return;
         }
-        os << right << setw(4) << "ID" << "  " << left << setw(24) << "ФИО" << "  " << setw(12) << "Отдел" << "  "
-            << setw(16) << "Тип" << "  " << right << setw(11) << "Начислено" << "  " << setw(10) << "Налог" << "  "
-            << setw(11) << "К выдаче" << "\n"
+        os << right << setw(4) << "ID" << "  " << left << setw(24) << "Р¤РРћ" << "  " << setw(12) << "РћС‚РґРµР»" << "  "
+            << setw(16) << "РўРёРї" << "  " << right << setw(11) << "РќР°С‡РёСЃР»РµРЅРѕ" << "  " << setw(10) << "РќР°Р»РѕРі" << "  "
+            << setw(11) << "Рљ РІС‹РґР°С‡Рµ" << "\n"
             << string(100, '-') << "\n";
         for (size_t i = 0; i < list.size(); ++i) {
             const Employee& e = *list[i];
@@ -215,18 +215,18 @@ namespace payroll {
                 << e.getDepartment() << "  " << setw(16) << e.typeName() << "  " << right << setw(11) << Money(e.gross())
                 << "  " << setw(10) << Money(e.tax()) << "  " << setw(11) << Money(e.net()) << "\n";
         }
-        os << string(100, '-') << "\nВсего записей: " << list.size() << "\n";
+        os << string(100, '-') << "\nР’СЃРµРіРѕ Р·Р°РїРёСЃРµР№: " << list.size() << "\n";
     }
 
     void PrintCard(const Employee& e) {
         cout << "ID:          " << e.getId() << "\n"
-            << "ФИО:         " << e.getName() << "\n"
-            << "Отдел:       " << e.getDepartment() << "\n"
-            << "Должность:   " << e.getPosition() << "\n"
-            << "Тип:         " << e.typeName() << " (" << e.details() << ")\n"
-            << "Начислено:   " << Money(e.gross()) << "\n"
-            << "Налог:       " << Money(e.tax()) << "\n"
-            << "К выдаче:    " << Money(e.net()) << "\n";
+            << "Р¤РРћ:         " << e.getName() << "\n"
+            << "РћС‚РґРµР»:       " << e.getDepartment() << "\n"
+            << "Р”РѕР»Р¶РЅРѕСЃС‚СЊ:   " << e.getPosition() << "\n"
+            << "РўРёРї:         " << e.typeName() << " (" << e.details() << ")\n"
+            << "РќР°С‡РёСЃР»РµРЅРѕ:   " << Money(e.gross()) << "\n"
+            << "РќР°Р»РѕРі:       " << Money(e.tax()) << "\n"
+            << "Рљ РІС‹РґР°С‡Рµ:    " << Money(e.net()) << "\n";
     }
 
     static vector<Employee*> SortedById(const Repository<Employee>& staff) {
@@ -235,23 +235,23 @@ namespace payroll {
 
     void ShowAll(const Repository<Employee>& staff) { PrintTable(SortedById(staff)); }
 
-    // Ведомость
+    // Р’РµРґРѕРјРѕСЃС‚СЊ
 
     static string NowText() {
         time_t t = time(nullptr);
         char buf[32] = "?";
         tm lt;
-        if (localtime_s(&lt, &t) == 0) strftime(buf, sizeof buf, "%d.%m.%Y %H:%M", &lt);  // localtime_s - безопасный вариант MSVC
+        if (localtime_s(&lt, &t) == 0) strftime(buf, sizeof buf, "%d.%m.%Y %H:%M", &lt);  // localtime_s - Р±РµР·РѕРїР°СЃРЅС‹Р№ РІР°СЂРёР°РЅС‚ MSVC
         return buf;
     }
 
-    // Один и тот же текст идёт и на экран, и в файл, поэтому пишем в любой ostream
+    // РћРґРёРЅ Рё С‚РѕС‚ Р¶Рµ С‚РµРєСЃС‚ РёРґС‘С‚ Рё РЅР° СЌРєСЂР°РЅ, Рё РІ С„Р°Р№Р», РїРѕСЌС‚РѕРјСѓ РїРёС€РµРј РІ Р»СЋР±РѕР№ ostream
     static void WriteReport(ostream& os, const Repository<Employee>& staff) {
-        os << "ВЕДОМОСТЬ РАСЧЁТА ЗАРПЛАТЫ\n"
-            << "Дата: " << NowText() << "\n"
-            << "Налог: " << Money(Employee::getBaseRate() * 100) << "% с начисления; при годовом доходе свыше "
-            << Money(Employee::getHighThreshold()) << " доплата " << Money(Employee::getHighRate() * 100)
-            << "% с превышающей части\n\n";
+        os << "Р’Р•Р”РћРњРћРЎРўР¬ Р РђРЎР§РЃРўРђ Р—РђР РџР›РђРўР«\n"
+            << "Р”Р°С‚Р°: " << NowText() << "\n"
+            << "РќР°Р»РѕРі: " << Money(Employee::getBaseRate() * 100) << "% СЃ РЅР°С‡РёСЃР»РµРЅРёСЏ; РїСЂРё РіРѕРґРѕРІРѕРј РґРѕС…РѕРґРµ СЃРІС‹С€Рµ "
+            << Money(Employee::getHighThreshold()) << " РґРѕРїР»Р°С‚Р° " << Money(Employee::getHighRate() * 100)
+            << "% СЃ РїСЂРµРІС‹С€Р°СЋС‰РµР№ С‡Р°СЃС‚Рё\n\n";
 
         vector<Employee*> list = SortedById(staff);
         PrintTable(list, os);
@@ -263,7 +263,7 @@ namespace payroll {
             tax += list[i]->tax();
             net += list[i]->net();
         }
-        os << left << setw(62) << "ИТОГО:" << right << "  " << setw(11) << Money(Round2(gross)) << "  " << setw(10)
+        os << left << setw(62) << "РРўРћР“Рћ:" << right << "  " << setw(11) << Money(Round2(gross)) << "  " << setw(10)
             << Money(Round2(tax)) << "  " << setw(11) << Money(Round2(net)) << "\n";
     }
 
@@ -275,24 +275,24 @@ namespace payroll {
         ofstream out(REPORT_FILE, ios::trunc);
         out << text.str();
         out.flush();
-        if (!out.good()) throw FileException("не удалось записать ведомость в файл «" + REPORT_FILE + "»");
-        cout << "\nВедомость сохранена в файл «" << REPORT_FILE << "».\n";
+        if (!out.good()) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РїРёСЃР°С‚СЊ РІРµРґРѕРјРѕСЃС‚СЊ РІ С„Р°Р№Р» В«" + REPORT_FILE + "В»");
+        cout << "\nР’РµРґРѕРјРѕСЃС‚СЊ СЃРѕС…СЂР°РЅРµРЅР° РІ С„Р°Р№Р» В«" << REPORT_FILE << "В».\n";
     }
 
     string SalariedEmployee::details() const {
-        return "оклад " + Money(getSalary()) + ", премия " + Money(getBonus()) + ", проектов " + to_string(projects_) +
-            " (по " + to_string(static_cast<int>(ProjectPay)) + ")";
+        return "РѕРєР»Р°Рґ " + Money(getSalary()) + ", РїСЂРµРјРёСЏ " + Money(getBonus()) + ", РїСЂРѕРµРєС‚РѕРІ " + to_string(projects_) +
+            " (РїРѕ " + to_string(static_cast<int>(ProjectPay)) + ")";
     }
 
-    // Месяц = 52 недели / 12
+    // РњРµСЃСЏС† = 52 РЅРµРґРµР»Рё / 12
     double HourlyEmployee::gross() const { return Round2(rate_ * hours_ * 52.0 / 12.0); }
 
     string HourlyEmployee::details() const {
-        return "ставка " + Money(rate_) + " за час, " + Money(hours_) + " ч в неделю";
+        return "СЃС‚Р°РІРєР° " + Money(rate_) + " Р·Р° С‡Р°СЃ, " + Money(hours_) + " С‡ РІ РЅРµРґРµР»СЋ";
     }
 
     string Manager::details() const {
-        return SalariedEmployee::details() + ", надбавка " + Money(allowance_);
+        return SalariedEmployee::details() + ", РЅР°РґР±Р°РІРєР° " + Money(allowance_);
     }
 
     unique_ptr<Employee> EmployeeFactory::create(int type) {
@@ -300,20 +300,20 @@ namespace payroll {
         case Salaried: return unique_ptr<Employee>(new SalariedEmployee());
         case HourlyType: return unique_ptr<Employee>(new HourlyEmployee());
         case ManagerType: return unique_ptr<Employee>(new Manager());
-        default: throw ValidationException("неизвестный тип сотрудника: " + to_string(type));
+        default: throw ValidationException("РЅРµРёР·РІРµСЃС‚РЅС‹Р№ С‚РёРї СЃРѕС‚СЂСѓРґРЅРёРєР°: " + to_string(type));
         }
     }
 
     string EmployeeFactory::typeTitle(int type) { return create(type)->typeName(); }
 
-    // Пункты меню "1. Рабочий", "2. Рабочий по часам", ... по числу типов в фабрике
+    // РџСѓРЅРєС‚С‹ РјРµРЅСЋ "1. Р Р°Р±РѕС‡РёР№", "2. Р Р°Р±РѕС‡РёР№ РїРѕ С‡Р°СЃР°Рј", ... РїРѕ С‡РёСЃР»Сѓ С‚РёРїРѕРІ РІ С„Р°Р±СЂРёРєРµ
     static vector<string> TypeItems() {
         vector<string> r;
         for (int t = 1; t <= EmployeeFactory::TypeCount; ++t) r.push_back(to_string(t) + ". " + EmployeeFactory::typeTitle(t));
         return r;
     }
 
-    // Хеширование
+    // РҐРµС€РёСЂРѕРІР°РЅРёРµ
 
    
     unsigned long long HashPassword(const string& password, const string& login) {
@@ -324,7 +324,7 @@ namespace payroll {
         return hash;
     }
 
-    // Пользователи
+    // РџРѕР»СЊР·РѕРІР°С‚РµР»Рё
 
     bool IsValidLogin(const string& login) {
         if (login.empty() || login.size() > 20) return false;
@@ -344,56 +344,56 @@ namespace payroll {
     }
 
     bool RegisterUser(vector<User>& users) {
-        string login = ReadLine("Логин (до 20 символов): ");
+        string login = ReadLine("Р›РѕРіРёРЅ (РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
         if (!IsValidLogin(login)) {
-            cout << "Ошибка: логин 1-20 символов, допустимы латинские буквы, цифры и '_'.\n";
+            cout << "РћС€РёР±РєР°: Р»РѕРіРёРЅ 1-20 СЃРёРјРІРѕР»РѕРІ, РґРѕРїСѓСЃС‚РёРјС‹ Р»Р°С‚РёРЅСЃРєРёРµ Р±СѓРєРІС‹, С†РёС„СЂС‹ Рё '_'.\n";
             return false;
         }
         if (FindUser(users, login) != -1) {
-            cout << "Ошибка: такой логин уже занят.\n";
+            cout << "РћС€РёР±РєР°: С‚Р°РєРѕР№ Р»РѕРіРёРЅ СѓР¶Рµ Р·Р°РЅСЏС‚.\n";
             return false;
         }
 
-        string password = ReadLine("Пароль (от 4 до 20 символов): ");
+        string password = ReadLine("РџР°СЂРѕР»СЊ (РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
         if (!IsValidPassword(password)) {
-            cout << "Ошибка: пароль должен быть длиной от 4 до 20 символов.\n";
+            cout << "РћС€РёР±РєР°: РїР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РґР»РёРЅРѕР№ РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ.\n";
             return false;
         }
 
-        // Код 112 даёт права администратора
-        int code = GetInt<int>("Введите код (если не знаете - введите 0): ", 0, 999999);
+        // РљРѕРґ 112 РґР°С‘С‚ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°
+        int code = GetInt<int>("Р’РІРµРґРёС‚Рµ РєРѕРґ (РµСЃР»Рё РЅРµ Р·РЅР°РµС‚Рµ - РІРІРµРґРёС‚Рµ 0): ", 0, 999999);
         int role = (code == 112) ? 1 : 0;
 
         users.push_back(User(login, HashPassword(password, login), role));
-        cout << "Пользователь создан, роль: " << RoleName(role) << ".\n";
+        cout << "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЃРѕР·РґР°РЅ, СЂРѕР»СЊ: " << RoleName(role) << ".\n";
         return true;
     }
 
     int LoginUser(const vector<User>& users) {
         for (int attempt = 1; attempt <= 3; ++attempt) {
-            string login = ReadLine("Логин: ");
-            string password = ReadLine("Пароль: ");
+            string login = ReadLine("Р›РѕРіРёРЅ: ");
+            string password = ReadLine("РџР°СЂРѕР»СЊ: ");
             int i = FindUser(users, login);
-            // одно и то же сообщение для неверного логина и неверного пароля: нельзя подбирать существующие логины
+            // РѕРґРЅРѕ Рё С‚Рѕ Р¶Рµ СЃРѕРѕР±С‰РµРЅРёРµ РґР»СЏ РЅРµРІРµСЂРЅРѕРіРѕ Р»РѕРіРёРЅР° Рё РЅРµРІРµСЂРЅРѕРіРѕ РїР°СЂРѕР»СЏ: РЅРµР»СЊР·СЏ РїРѕРґР±РёСЂР°С‚СЊ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёРµ Р»РѕРіРёРЅС‹
             if (i != -1 && HashPassword(password, login) == users[i].getHash()) return i;
-            cout << "Неверный логин или пароль (попытка " << attempt << " из 3).\n";
+            cout << "РќРµРІРµСЂРЅС‹Р№ Р»РѕРіРёРЅ РёР»Рё РїР°СЂРѕР»СЊ (РїРѕРїС‹С‚РєР° " << attempt << " РёР· 3).\n";
         }
         return -1;
     }
 
     void ChangePassword(vector<User>& users, int current) {
         User& u = users[current];
-        if (HashPassword(ReadLine("Текущий пароль: "), u.getLogin()) != u.getHash()) {
-            cout << "Неверный текущий пароль.\n";
+        if (HashPassword(ReadLine("РўРµРєСѓС‰РёР№ РїР°СЂРѕР»СЊ: "), u.getLogin()) != u.getHash()) {
+            cout << "РќРµРІРµСЂРЅС‹Р№ С‚РµРєСѓС‰РёР№ РїР°СЂРѕР»СЊ.\n";
             return;
         }
-        string password = ReadLine("Новый пароль (от 4 до 20 символов): ");
+        string password = ReadLine("РќРѕРІС‹Р№ РїР°СЂРѕР»СЊ (РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
         if (!IsValidPassword(password)) {
-            cout << "Ошибка: пароль должен быть длиной от 4 до 20 символов.\n";
+            cout << "РћС€РёР±РєР°: РїР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РґР»РёРЅРѕР№ РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ.\n";
             return;
         }
-        if (ReadLine("Повторите новый пароль: ") != password) {
-            cout << "Пароли не совпадают.\n";
+        if (ReadLine("РџРѕРІС‚РѕСЂРёС‚Рµ РЅРѕРІС‹Р№ РїР°СЂРѕР»СЊ: ") != password) {
+            cout << "РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚.\n";
             return;
         }
 
@@ -406,13 +406,13 @@ namespace payroll {
             u.setHash(oldHash);
             throw;
         }
-        cout << "Пароль изменён.\n";
+        cout << "РџР°СЂРѕР»СЊ РёР·РјРµРЅС‘РЅ.\n";
     }
 
-    // Файл пользователей
+    // Р¤Р°Р№Р» РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№
 
-    // Формат строки: логин;хеш;роль. Нет файла - false (первый запуск).
-    // Файл есть, но повреждён - исключение, чтобы следующее сохранение не затёрло данные.
+    // Р¤РѕСЂРјР°С‚ СЃС‚СЂРѕРєРё: Р»РѕРіРёРЅ;С…РµС€;СЂРѕР»СЊ. РќРµС‚ С„Р°Р№Р»Р° - false (РїРµСЂРІС‹Р№ Р·Р°РїСѓСЃРє).
+    // Р¤Р°Р№Р» РµСЃС‚СЊ, РЅРѕ РїРѕРІСЂРµР¶РґС‘РЅ - РёСЃРєР»СЋС‡РµРЅРёРµ, С‡С‚РѕР±С‹ СЃР»РµРґСѓСЋС‰РµРµ СЃРѕС…СЂР°РЅРµРЅРёРµ РЅРµ Р·Р°С‚С‘СЂР»Рѕ РґР°РЅРЅС‹Рµ.
     bool LoadUsers(vector<User>& users, const string& filename) {
         ifstream in(filename);
         if (!in.is_open()) return false;
@@ -423,30 +423,30 @@ namespace payroll {
         while (getline(in, line)) {
             ++lineNo;
             if (line.empty()) continue;
-            const string where = filename + ", строка " + to_string(lineNo) + ": ";
+            const string where = filename + ", СЃС‚СЂРѕРєР° " + to_string(lineNo) + ": ";
 
             stringstream ss(line);
             string login, hashStr, roleStr, extra;
             if (!getline(ss, login, ';') || !getline(ss, hashStr, ';') || !getline(ss, roleStr, ';') || getline(ss, extra, ';'))
-                throw FileException(where + "ожидалось 3 поля (логин;хеш;роль)");
-            if (!IsValidLogin(login)) throw FileException(where + "недопустимый логин");
-            if (roleStr != "0" && roleStr != "1") throw FileException(where + "роль должна быть 0 или 1");
+                throw FileException(where + "РѕР¶РёРґР°Р»РѕСЃСЊ 3 РїРѕР»СЏ (Р»РѕРіРёРЅ;С…РµС€;СЂРѕР»СЊ)");
+            if (!IsValidLogin(login)) throw FileException(where + "РЅРµРґРѕРїСѓСЃС‚РёРјС‹Р№ Р»РѕРіРёРЅ");
+            if (roleStr != "0" && roleStr != "1") throw FileException(where + "СЂРѕР»СЊ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ 0 РёР»Рё 1");
 
             unsigned long long hash = 0;
             try {
                 size_t pos = 0;
                 hash = stoull(hashStr, &pos);
-                if (pos != hashStr.size()) throw invalid_argument("лишние символы");
+                if (pos != hashStr.size()) throw invalid_argument("Р»РёС€РЅРёРµ СЃРёРјРІРѕР»С‹");
             }
             catch (const logic_error&) {
-                throw FileException(where + "неверный хеш");
+                throw FileException(where + "РЅРµРІРµСЂРЅС‹Р№ С…РµС€");
             }
 
-            if (FindUser(loaded, login) != -1) throw FileException(where + "повторяющийся логин");
+            if (FindUser(loaded, login) != -1) throw FileException(where + "РїРѕРІС‚РѕСЂСЏСЋС‰РёР№СЃСЏ Р»РѕРіРёРЅ");
             loaded.push_back(User(login, hash, roleStr == "1" ? 1 : 0));
         }
-        if (in.bad()) throw FileException("не удалось прочитать файл «" + filename + "»");
-        if (loaded.empty()) throw FileException("файл «" + filename + "» не содержит пользователей");
+        if (in.bad()) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ С„Р°Р№Р» В«" + filename + "В»");
+        if (loaded.empty()) throw FileException("С„Р°Р№Р» В«" + filename + "В» РЅРµ СЃРѕРґРµСЂР¶РёС‚ РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№");
 
         users = loaded;
         return true;
@@ -454,52 +454,52 @@ namespace payroll {
 
     void SaveUsers(const vector<User>& users, const string& filename) {
         ofstream out(filename, ios::trunc);
-        if (!out.is_open()) throw FileException("не удалось открыть файл «" + filename + "» для записи");
+        if (!out.is_open()) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» В«" + filename + "В» РґР»СЏ Р·Р°РїРёСЃРё");
         for (size_t i = 0; i < users.size(); ++i)
             out << users[i].getLogin() << ';' << users[i].getHash() << ';' << users[i].getRole() << '\n';
         out.flush();
-        if (!out.good()) throw FileException("ошибка записи в файл «" + filename + "»");
+        if (!out.good()) throw FileException("РѕС€РёР±РєР° Р·Р°РїРёСЃРё РІ С„Р°Р№Р» В«" + filename + "В»");
     }
 
-    // Файл работников
+    // Р¤Р°Р№Р» СЂР°Р±РѕС‚РЅРёРєРѕРІ
 
-    // Читает во временный репозиторий: если файл повреждён, текущие данные не меняются
+    // Р§РёС‚Р°РµС‚ РІРѕ РІСЂРµРјРµРЅРЅС‹Р№ СЂРµРїРѕР·РёС‚РѕСЂРёР№: РµСЃР»Рё С„Р°Р№Р» РїРѕРІСЂРµР¶РґС‘РЅ, С‚РµРєСѓС‰РёРµ РґР°РЅРЅС‹Рµ РЅРµ РјРµРЅСЏСЋС‚СЃСЏ
     bool LoadEmployees(Repository<Employee>& staff, const string& filename) {
         ifstream in(filename);
         if (!in.is_open()) return false;
 
         string line;
         if (!getline(in, line) || line.compare(0, 5, "rate;") != 0)
-            throw FileException(filename + ", строка 1: ожидалась ставка налога (rate;0.13)");
+            throw FileException(filename + ", СЃС‚СЂРѕРєР° 1: РѕР¶РёРґР°Р»Р°СЃСЊ СЃС‚Р°РІРєР° РЅР°Р»РѕРіР° (rate;0.13)");
         double rate = 0;
         try {
             size_t pos = 0;
             rate = stod(line.substr(5), &pos);
-            if (pos != line.size() - 5) throw invalid_argument("лишние символы");
+            if (pos != line.size() - 5) throw invalid_argument("Р»РёС€РЅРёРµ СЃРёРјРІРѕР»С‹");
         }
         catch (const logic_error&) {
-            throw FileException(filename + ", строка 1: неверная ставка налога");
+            throw FileException(filename + ", СЃС‚СЂРѕРєР° 1: РЅРµРІРµСЂРЅР°СЏ СЃС‚Р°РІРєР° РЅР°Р»РѕРіР°");
         }
-        if (!(rate >= 0.0 && rate <= 1.0)) throw FileException(filename + ", строка 1: ставка налога вне диапазона 0..1");
+        if (!(rate >= 0.0 && rate <= 1.0)) throw FileException(filename + ", СЃС‚СЂРѕРєР° 1: СЃС‚Р°РІРєР° РЅР°Р»РѕРіР° РІРЅРµ РґРёР°РїР°Р·РѕРЅР° 0..1");
 
         Repository<Employee> loaded;
         int lineNo = 1, maxId = 0;
         while (getline(in, line)) {
             ++lineNo;
             if (line.empty()) continue;
-            const string where = filename + ", строка " + to_string(lineNo) + ": ";
+            const string where = filename + ", СЃС‚СЂРѕРєР° " + to_string(lineNo) + ": ";
             unique_ptr<Employee> e;
             try {
                 e = ParseEmployee(line);
             }
             catch (const exception&) {
-                throw FileException(where + "неверная запись сотрудника");
+                throw FileException(where + "РЅРµРІРµСЂРЅР°СЏ Р·Р°РїРёСЃСЊ СЃРѕС‚СЂСѓРґРЅРёРєР°");
             }
-            if (loaded.find(e->getId()) != nullptr) throw FileException(where + "повторяющийся ID " + to_string(e->getId()));
+            if (loaded.find(e->getId()) != nullptr) throw FileException(where + "РїРѕРІС‚РѕСЂСЏСЋС‰РёР№СЃСЏ ID " + to_string(e->getId()));
             maxId = max(maxId, e->getId());
             loaded.add(move(e));
         }
-        if (in.bad()) throw FileException("не удалось прочитать файл «" + filename + "»");
+        if (in.bad()) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ С„Р°Р№Р» В«" + filename + "В»");
 
         staff = move(loaded);
         Employee::setBaseRate(rate);
@@ -507,34 +507,34 @@ namespace payroll {
         return true;
     }
 
-    // Пишет во временный файл и только потом подменяет им основной: сбой записи не портит старые данные
+    // РџРёС€РµС‚ РІРѕ РІСЂРµРјРµРЅРЅС‹Р№ С„Р°Р№Р» Рё С‚РѕР»СЊРєРѕ РїРѕС‚РѕРј РїРѕРґРјРµРЅСЏРµС‚ РёРј РѕСЃРЅРѕРІРЅРѕР№: СЃР±РѕР№ Р·Р°РїРёСЃРё РЅРµ РїРѕСЂС‚РёС‚ СЃС‚Р°СЂС‹Рµ РґР°РЅРЅС‹Рµ
     void SaveEmployees(const Repository<Employee>& staff, const string& filename) {
         const string tmp = filename + ".tmp";
         {
             ofstream out(tmp, ios::trunc);
-            if (!out.is_open()) throw FileException("не удалось открыть файл «" + tmp + "» для записи");
+            if (!out.is_open()) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» В«" + tmp + "В» РґР»СЏ Р·Р°РїРёСЃРё");
             out << "rate;" << fixed << setprecision(4) << Employee::getBaseRate() << '\n';
             vector<Employee*> all = staff.all();
             for (size_t i = 0; i < all.size(); ++i) out << *all[i] << '\n';
             out.flush();
-            if (!out.good()) throw FileException("ошибка записи в файл «" + tmp + "»");
+            if (!out.good()) throw FileException("РѕС€РёР±РєР° Р·Р°РїРёСЃРё РІ С„Р°Р№Р» В«" + tmp + "В»");
         }
-        remove(filename.c_str());  // в Windows rename не заменяет существующий файл
-        if (rename(tmp.c_str(), filename.c_str()) != 0) throw FileException("не удалось сохранить файл «" + filename + "»");
+        remove(filename.c_str());  // РІ Windows rename РЅРµ Р·Р°РјРµРЅСЏРµС‚ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ С„Р°Р№Р»
+        if (rename(tmp.c_str(), filename.c_str()) != 0) throw FileException("РЅРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ С„Р°Р№Р» В«" + filename + "В»");
     }
 
-    // Действие над сотрудниками
+    // Р”РµР№СЃС‚РІРёРµ РЅР°Рґ СЃРѕС‚СЂСѓРґРЅРёРєР°РјРё
 
     void InputEmployee(Employee& e, bool edit) {
-        const string hint = edit ? " (Enter - оставить)" : "";
-        AskValue("ФИО" + (edit ? " [" + e.getName() + "]" : "") + hint + ": ", edit,
+        const string hint = edit ? " (Enter - РѕСЃС‚Р°РІРёС‚СЊ)" : "";
+        AskValue("Р¤РРћ" + (edit ? " [" + e.getName() + "]" : "") + hint + ": ", edit,
             [&e](const string& s) { e.setName(s); });
-        AskValue("Отдел" + (edit ? " [" + e.getDepartment() + "]" : "") + hint + ": ", edit,
+        AskValue("РћС‚РґРµР»" + (edit ? " [" + e.getDepartment() + "]" : "") + hint + ": ", edit,
             [&e](const string& s) { e.setDepartment(s); });
-        AskValue("Должность" + (edit ? " [" + e.getPosition() + "]" : "") + hint + ": ", edit,
+        AskValue("Р”РѕР»Р¶РЅРѕСЃС‚СЊ" + (edit ? " [" + e.getPosition() + "]" : "") + hint + ": ", edit,
             [&e](const string& s) { e.setPosition(s); });
 
-        // Поля типа: названия и значения даёт сам объект, поэтому код не зависит от конкретного класса
+        // РџРѕР»СЏ С‚РёРїР°: РЅР°Р·РІР°РЅРёСЏ Рё Р·РЅР°С‡РµРЅРёСЏ РґР°С‘С‚ СЃР°Рј РѕР±СЉРµРєС‚, РїРѕСЌС‚РѕРјСѓ РєРѕРґ РЅРµ Р·Р°РІРёСЃРёС‚ РѕС‚ РєРѕРЅРєСЂРµС‚РЅРѕРіРѕ РєР»Р°СЃСЃР°
         vector<string> labels = e.extraLabels();
         vector<string> values = e.extraFields();
         for (size_t i = 0; i < labels.size(); ++i)
@@ -542,88 +542,88 @@ namespace payroll {
                 [&e, &values, i](const string& s) {
                     vector<string> t = values;
                     t[i] = s;
-                    e.setExtraFields(t);  // при неверном значении бросит исключение, values не изменится
+                    e.setExtraFields(t);  // РїСЂРё РЅРµРІРµСЂРЅРѕРј Р·РЅР°С‡РµРЅРёРё Р±СЂРѕСЃРёС‚ РёСЃРєР»СЋС‡РµРЅРёРµ, values РЅРµ РёР·РјРµРЅРёС‚СЃСЏ
                     values = t;
                 });
     }
 
-    // Сбой записи не откатывает изменения в памяти, поэтому говорим об этом прямо
+    // РЎР±РѕР№ Р·Р°РїРёСЃРё РЅРµ РѕС‚РєР°С‚С‹РІР°РµС‚ РёР·РјРµРЅРµРЅРёСЏ РІ РїР°РјСЏС‚Рё, РїРѕСЌС‚РѕРјСѓ РіРѕРІРѕСЂРёРј РѕР± СЌС‚РѕРј РїСЂСЏРјРѕ
     static void Persist(const Repository<Employee>& staff) {
         try {
             SaveEmployees(staff, EMPLOYEES_FILE);
         }
         catch (const FileException& ex) {
-            throw FileException(string(ex.what()) + " (изменения сохранены только до выхода из программы)");
+            throw FileException(string(ex.what()) + " (РёР·РјРµРЅРµРЅРёСЏ СЃРѕС…СЂР°РЅРµРЅС‹ С‚РѕР»СЊРєРѕ РґРѕ РІС‹С…РѕРґР° РёР· РїСЂРѕРіСЂР°РјРјС‹)");
         }
     }
 
     void AddEmployee(Repository<Employee>& staff) {
         vector<string> items = TypeItems();
-        items.push_back("0. Отмена");
-        PrintMenu("ТИП СОТРУДНИКА", items);
-        int type = GetInt<int>("Выберите тип: ", 0, EmployeeFactory::TypeCount);
+        items.push_back("0. РћС‚РјРµРЅР°");
+        PrintMenu("РўРРџ РЎРћРўР РЈР”РќРРљРђ", items);
+        int type = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ С‚РёРї: ", 0, EmployeeFactory::TypeCount);
         if (type == 0) return;
 
         unique_ptr<Employee> e = EmployeeFactory::create(type);
         InputEmployee(*e, false);
-        e->setId(Employee::generateId());  // ID выдаём в конце, чтобы отменённый ввод не тратил номер
+        e->setId(Employee::generateId());  // ID РІС‹РґР°С‘Рј РІ РєРѕРЅС†Рµ, С‡С‚РѕР±С‹ РѕС‚РјРµРЅС‘РЅРЅС‹Р№ РІРІРѕРґ РЅРµ С‚СЂР°С‚РёР» РЅРѕРјРµСЂ
         const int id = e->getId();
         staff.add(move(e));
-        cout << "Сотрудник добавлен, ID " << id << ".\n";
+        cout << "РЎРѕС‚СЂСѓРґРЅРёРє РґРѕР±Р°РІР»РµРЅ, ID " << id << ".\n";
         Persist(staff);
     }
 
     void EditEmployee(Repository<Employee>& staff) {
-        int id = GetInt<int>("ID сотрудника: ", 1, Employee::MaxId);
+        int id = GetInt<int>("ID СЃРѕС‚СЂСѓРґРЅРёРєР°: ", 1, Employee::MaxId);
         Employee* found = staff.find(id);
         if (found == nullptr) {
-            cout << "Сотрудник с ID " << id << " не найден.\n";
+            cout << "РЎРѕС‚СЂСѓРґРЅРёРє СЃ ID " << id << " РЅРµ РЅР°Р№РґРµРЅ.\n";
             return;
         }
         PrintCard(*found);
         cout << "\n";
 
-        // Правим копию (сериализация -> разбор): если ввод оборвётся, оригинал не пострадает
+        // РџСЂР°РІРёРј РєРѕРїРёСЋ (СЃРµСЂРёР°Р»РёР·Р°С†РёСЏ -> СЂР°Р·Р±РѕСЂ): РµСЃР»Рё РІРІРѕРґ РѕР±РѕСЂРІС‘С‚СЃСЏ, РѕСЂРёРіРёРЅР°Р» РЅРµ РїРѕСЃС‚СЂР°РґР°РµС‚
         ostringstream os;
         os << *found;
         unique_ptr<Employee> copy = ParseEmployee(os.str());
         InputEmployee(*copy, true);
         staff.replace(id, move(copy));
-        cout << "Данные сотрудника обновлены.\n";
+        cout << "Р”Р°РЅРЅС‹Рµ СЃРѕС‚СЂСѓРґРЅРёРєР° РѕР±РЅРѕРІР»РµРЅС‹.\n";
         Persist(staff);
     }
 
     void DeleteEmployee(Repository<Employee>& staff) {
-        int id = GetInt<int>("ID сотрудника: ", 1, Employee::MaxId);
+        int id = GetInt<int>("ID СЃРѕС‚СЂСѓРґРЅРёРєР°: ", 1, Employee::MaxId);
         Employee* found = staff.find(id);
         if (found == nullptr) {
-            cout << "Сотрудник с ID " << id << " не найден.\n";
+            cout << "РЎРѕС‚СЂСѓРґРЅРёРє СЃ ID " << id << " РЅРµ РЅР°Р№РґРµРЅ.\n";
             return;
         }
         PrintCard(*found);
-        if (GetInt<int>("Удалить? (1 - да, 0 - нет): ", 0, 1) == 0) {
-            cout << "Удаление отменено.\n";
+        if (GetInt<int>("РЈРґР°Р»РёС‚СЊ? (1 - РґР°, 0 - РЅРµС‚): ", 0, 1) == 0) {
+            cout << "РЈРґР°Р»РµРЅРёРµ РѕС‚РјРµРЅРµРЅРѕ.\n";
             return;
         }
         staff.remove(id);
-        cout << "Сотрудник удалён.\n";
+        cout << "РЎРѕС‚СЂСѓРґРЅРёРє СѓРґР°Р»С‘РЅ.\n";
         Persist(staff);
     }
 
-    // Поиск, сортировка, фильтрация
+    // РџРѕРёСЃРє, СЃРѕСЂС‚РёСЂРѕРІРєР°, С„РёР»СЊС‚СЂР°С†РёСЏ
 
     void SearchEmployees(const Repository<Employee>& staff) {
-        PrintMenu("ПОИСК", { "1. По ID", "2. По части ФИО", "0. Отмена" });
-        int mode = GetInt<int>("Выберите пункт: ", 0, 2);
+        PrintMenu("РџРћРРЎРљ", { "1. РџРѕ ID", "2. РџРѕ С‡Р°СЃС‚Рё Р¤РРћ", "0. РћС‚РјРµРЅР°" });
+        int mode = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 2);
         if (mode == 1) {
-            int id = GetInt<int>("ID сотрудника: ", 1, Employee::MaxId);
+            int id = GetInt<int>("ID СЃРѕС‚СЂСѓРґРЅРёРєР°: ", 1, Employee::MaxId);
             const Employee* e = staff.find(id);
-            if (e == nullptr) cout << "Сотрудник с ID " << id << " не найден.\n";
+            if (e == nullptr) cout << "РЎРѕС‚СЂСѓРґРЅРёРє СЃ ID " << id << " РЅРµ РЅР°Р№РґРµРЅ.\n";
             else PrintCard(*e);
         }
         else if (mode == 2) {
-            string part = ReadLine("Часть ФИО: ");
-            if (part.empty()) throw ValidationException("строка поиска пуста");
+            string part = ReadLine("Р§Р°СЃС‚СЊ Р¤РРћ: ");
+            if (part.empty()) throw ValidationException("СЃС‚СЂРѕРєР° РїРѕРёСЃРєР° РїСѓСЃС‚Р°");
             PrintTable(staff.find(part));
         }
     }
@@ -632,18 +632,18 @@ namespace payroll {
     static int Compare(const T& a, const T& b) { return a < b ? -1 : (b < a ? 1 : 0); }
 
     void SortEmployees(const Repository<Employee>& staff) {
-        PrintMenu("СОРТИРОВКА", { "1. По ID", "2. По ФИО", "3. По отделу", "4. По начислению", "5. По сумме к выдаче", "0. Отмена" });
-        int field = GetInt<int>("Выберите поле: ", 0, 5);
+        PrintMenu("РЎРћР РўРР РћР’РљРђ", { "1. РџРѕ ID", "2. РџРѕ Р¤РРћ", "3. РџРѕ РѕС‚РґРµР»Сѓ", "4. РџРѕ РЅР°С‡РёСЃР»РµРЅРёСЋ", "5. РџРѕ СЃСѓРјРјРµ Рє РІС‹РґР°С‡Рµ", "0. РћС‚РјРµРЅР°" });
+        int field = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїРѕР»Рµ: ", 0, 5);
         if (field == 0) return;
-        PrintMenu("ПОРЯДОК", { "1. По возрастанию", "2. По убыванию" });
-        bool desc = GetInt<int>("Выберите порядок: ", 1, 2) == 2;
+        PrintMenu("РџРћР РЇР”РћРљ", { "1. РџРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ", "2. РџРѕ СѓР±С‹РІР°РЅРёСЋ" });
+        bool desc = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїРѕСЂСЏРґРѕРє: ", 1, 2) == 2;
 
-        // Сортировка Шелла нестабильна, поэтому при равных значениях порядок задаёт ID
+        // РЎРѕСЂС‚РёСЂРѕРІРєР° РЁРµР»Р»Р° РЅРµСЃС‚Р°Р±РёР»СЊРЅР°, РїРѕСЌС‚РѕРјСѓ РїСЂРё СЂР°РІРЅС‹С… Р·РЅР°С‡РµРЅРёСЏС… РїРѕСЂСЏРґРѕРє Р·Р°РґР°С‘С‚ ID
         auto less = [field, desc](const Employee& a, const Employee& b) {
             int c = 0;
             switch (field) {
             case 1: c = Compare(a.getId(), b.getId()); break;
-            case 2: c = Compare(a, b); break;  // operator< по ФИО
+            case 2: c = Compare(a, b); break;  // operator< РїРѕ Р¤РРћ
             case 3: c = Compare(SortKey(a.getDepartment()), SortKey(b.getDepartment())); break;
             case 4: c = Compare(a.gross(), b.gross()); break;
             default: c = Compare(a.net(), b.net()); break;
@@ -655,66 +655,66 @@ namespace payroll {
     }
 
     void FilterEmployees(const Repository<Employee>& staff) {
-        PrintMenu("ФИЛЬТРАЦИЯ", { "1. По типу", "2. По отделу", "3. По диапазону начислений", "0. Отмена" });
-        int mode = GetInt<int>("Выберите пункт: ", 0, 3);
+        PrintMenu("Р¤РР›Р¬РўР РђР¦РРЇ", { "1. РџРѕ С‚РёРїСѓ", "2. РџРѕ РѕС‚РґРµР»Сѓ", "3. РџРѕ РґРёР°РїР°Р·РѕРЅСѓ РЅР°С‡РёСЃР»РµРЅРёР№", "0. РћС‚РјРµРЅР°" });
+        int mode = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 3);
         if (mode == 1) {
-            PrintMenu("ТИП СОТРУДНИКА", TypeItems());
-            int type = GetInt<int>("Выберите тип: ", 1, EmployeeFactory::TypeCount);
+            PrintMenu("РўРРџ РЎРћРўР РЈР”РќРРљРђ", TypeItems());
+            int type = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ С‚РёРї: ", 1, EmployeeFactory::TypeCount);
             PrintTable(staff.filter([type](const Employee& e) { return e.typeCode() == type; }));
         }
         else if (mode == 2) {
-            string dep = ToLower(ReadLine("Отдел: "));
-            if (dep.empty()) throw ValidationException("название отдела пусто");
+            string dep = ToLower(ReadLine("РћС‚РґРµР»: "));
+            if (dep.empty()) throw ValidationException("РЅР°Р·РІР°РЅРёРµ РѕС‚РґРµР»Р° РїСѓСЃС‚Рѕ");
             PrintTable(staff.filter([&dep](const Employee& e) { return ToLower(e.getDepartment()) == dep; }));
         }
         else if (mode == 3) {
-            double lo = GetInt<double>("Начислено от: ", 0.0, 100000000.0);
-            double hi = GetInt<double>("Начислено до: ", 0.0, 100000000.0);
-            if (lo > hi) throw ValidationException("начало диапазона больше конца");
+            double lo = GetInt<double>("РќР°С‡РёСЃР»РµРЅРѕ РѕС‚: ", 0.0, 100000000.0);
+            double hi = GetInt<double>("РќР°С‡РёСЃР»РµРЅРѕ РґРѕ: ", 0.0, 100000000.0);
+            if (lo > hi) throw ValidationException("РЅР°С‡Р°Р»Рѕ РґРёР°РїР°Р·РѕРЅР° Р±РѕР»СЊС€Рµ РєРѕРЅС†Р°");
             PrintTable(staff.filter([lo, hi](const Employee& e) { return e.gross() >= lo && e.gross() <= hi; }));
         }
     }
 
     void TaxRateMenu(const Repository<Employee>& staff) {
-        cout << "Базовая ставка налога: " << Money(Employee::getBaseRate() * 100) << "%\n"
-            << "Доплата " << Money(Employee::getHighRate() * 100) << "% с части годового дохода свыше "
+        cout << "Р‘Р°Р·РѕРІР°СЏ СЃС‚Р°РІРєР° РЅР°Р»РѕРіР°: " << Money(Employee::getBaseRate() * 100) << "%\n"
+            << "Р”РѕРїР»Р°С‚Р° " << Money(Employee::getHighRate() * 100) << "% СЃ С‡Р°СЃС‚Рё РіРѕРґРѕРІРѕРіРѕ РґРѕС…РѕРґР° СЃРІС‹С€Рµ "
             << Money(Employee::getHighThreshold()) << "\n";
-        double percent = GetInt<double>("Новая базовая ставка в процентах (0 - 100): ", 0.0, 100.0);
-        Employee::setBaseRate(Round2(percent) / 100.0);  // 2 знака в процентах = 4 знака в файле
-        cout << "Ставка изменена: " << Money(Employee::getBaseRate() * 100) << "%.\n";
+        double percent = GetInt<double>("РќРѕРІР°СЏ Р±Р°Р·РѕРІР°СЏ СЃС‚Р°РІРєР° РІ РїСЂРѕС†РµРЅС‚Р°С… (0 - 100): ", 0.0, 100.0);
+        Employee::setBaseRate(Round2(percent) / 100.0);  // 2 Р·РЅР°РєР° РІ РїСЂРѕС†РµРЅС‚Р°С… = 4 Р·РЅР°РєР° РІ С„Р°Р№Р»Рµ
+        cout << "РЎС‚Р°РІРєР° РёР·РјРµРЅРµРЅР°: " << Money(Employee::getBaseRate() * 100) << "%.\n";
         Persist(staff);
     }
 
-    // Управление пользователями (администратор)
+    // РЈРїСЂР°РІР»РµРЅРёРµ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏРјРё (Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ)
     
-    // Логин нельзя менять: он входит в хеш пароля как соль
+    // Р›РѕРіРёРЅ РЅРµР»СЊР·СЏ РјРµРЅСЏС‚СЊ: РѕРЅ РІС…РѕРґРёС‚ РІ С…РµС€ РїР°СЂРѕР»СЏ РєР°Рє СЃРѕР»СЊ
     static void PrintUsers(const vector<User>& users, const string& self) {
-        cout << left << setw(4) << "№" << setw(22) << "Логин" << "Роль\n" << string(46, '-') << "\n";
+        cout << left << setw(4) << "в„–" << setw(22) << "Р›РѕРіРёРЅ" << "Р РѕР»СЊ\n" << string(46, '-') << "\n";
         for (size_t i = 0; i < users.size(); ++i) {
-            cout << left << setw(4) << i + 1 << users[i] << (users[i].getLogin() == self ? "  (вы)" : "") << "\n";
+            cout << left << setw(4) << i + 1 << users[i] << (users[i].getLogin() == self ? "  (РІС‹)" : "") << "\n";
         }
-        cout << string(46, '-') << "\nВсего пользователей: " << users.size() << "\n";
+        cout << string(46, '-') << "\nР’СЃРµРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№: " << users.size() << "\n";
     }
 
-    // Выбор роли: 1 - пользователь, 2 - администратор
+    // Р’С‹Р±РѕСЂ СЂРѕР»Рё: 1 - РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ, 2 - Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ
     static int AskRole() {
-        PrintMenu("РОЛЬ", { "1. Пользователь", "2. Администратор" });
-        return GetInt<int>("Выберите роль: ", 1, 2) - 1;
+        PrintMenu("Р РћР›Р¬", { "1. РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ", "2. РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ" });
+        return GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ СЂРѕР»СЊ: ", 1, 2) - 1;
     }
 
     static void AddUser(vector<User>& users) {
-        string login = ReadLine("Логин (до 20 символов): ");
+        string login = ReadLine("Р›РѕРіРёРЅ (РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
         if (!IsValidLogin(login)) {
-            cout << "Ошибка: логин 1-20 символов, допустимы латинские буквы, цифры и '_'.\n";
+            cout << "РћС€РёР±РєР°: Р»РѕРіРёРЅ 1-20 СЃРёРјРІРѕР»РѕРІ, РґРѕРїСѓСЃС‚РёРјС‹ Р»Р°С‚РёРЅСЃРєРёРµ Р±СѓРєРІС‹, С†РёС„СЂС‹ Рё '_'.\n";
             return;
         }
         if (FindUser(users, login) != -1) {
-            cout << "Ошибка: такой логин уже занят.\n";
+            cout << "РћС€РёР±РєР°: С‚Р°РєРѕР№ Р»РѕРіРёРЅ СѓР¶Рµ Р·Р°РЅСЏС‚.\n";
             return;
         }
-        string password = ReadLine("Пароль (от 4 до 20 символов): ");
+        string password = ReadLine("РџР°СЂРѕР»СЊ (РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
         if (!IsValidPassword(password)) {
-            cout << "Ошибка: пароль должен быть длиной от 4 до 20 символов.\n";
+            cout << "РћС€РёР±РєР°: РїР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РґР»РёРЅРѕР№ РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ.\n";
             return;
         }
         int role = AskRole();
@@ -724,36 +724,36 @@ namespace payroll {
             SaveUsers(users, USERS_FILE);
         }
         catch (...) {
-            users.pop_back();  // не сохранилось - в памяти не оставляем
+            users.pop_back();  // РЅРµ СЃРѕС…СЂР°РЅРёР»РѕСЃСЊ - РІ РїР°РјСЏС‚Рё РЅРµ РѕСЃС‚Р°РІР»СЏРµРј
             throw;
         }
-        cout << "Пользователь добавлен, роль: " << RoleName(role) << ".\n";
+        cout << "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РґРѕР±Р°РІР»РµРЅ, СЂРѕР»СЊ: " << RoleName(role) << ".\n";
     }
 
     static void EditUser(vector<User>& users, const string& self) {
-        string login = ReadLine("Логин пользователя: ");
+        string login = ReadLine("Р›РѕРіРёРЅ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ: ");
         int i = FindUser(users, login);
         if (i == -1) {
-            cout << "Пользователь не найден.\n";
+            cout << "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ.\n";
             return;
         }
-        PrintMenu("ИЗМЕНИТЬ", { "1. Пароль", "2. Роль", "0. Отмена" });
-        int what = GetInt<int>("Выберите пункт: ", 0, 2);
+        PrintMenu("РР—РњР•РќРРўР¬", { "1. РџР°СЂРѕР»СЊ", "2. Р РѕР»СЊ", "0. РћС‚РјРµРЅР°" });
+        int what = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 2);
         if (what == 0) return;
 
-        const User old = users[i];  // для отката, если файл не сохранится
+        const User old = users[i];  // РґР»СЏ РѕС‚РєР°С‚Р°, РµСЃР»Рё С„Р°Р№Р» РЅРµ СЃРѕС…СЂР°РЅРёС‚СЃСЏ
         if (what == 1) {
-            string password = ReadLine("Новый пароль (от 4 до 20 символов): ");
+            string password = ReadLine("РќРѕРІС‹Р№ РїР°СЂРѕР»СЊ (РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ): ");
             if (!IsValidPassword(password)) {
-                cout << "Ошибка: пароль должен быть длиной от 4 до 20 символов.\n";
+                cout << "РћС€РёР±РєР°: РїР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РґР»РёРЅРѕР№ РѕС‚ 4 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ.\n";
                 return;
             }
             users[i].setHash(HashPassword(password, login));
         }
         else {
-            // Свою роль менять нельзя
+            // РЎРІРѕСЋ СЂРѕР»СЊ РјРµРЅСЏС‚СЊ РЅРµР»СЊР·СЏ
             if (login == self) {
-                cout << "Нельзя менять собственную роль.\n";
+                cout << "РќРµР»СЊР·СЏ РјРµРЅСЏС‚СЊ СЃРѕР±СЃС‚РІРµРЅРЅСѓСЋ СЂРѕР»СЊ.\n";
                 return;
             }
             users[i].setRole(AskRole());
@@ -765,23 +765,23 @@ namespace payroll {
             users[i] = old;
             throw;
         }
-        cout << "Данные пользователя изменены.\n";
+        cout << "Р”Р°РЅРЅС‹Рµ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ РёР·РјРµРЅРµРЅС‹.\n";
     }
 
     static void DeleteUser(vector<User>& users, const string& self) {
-        string login = ReadLine("Логин пользователя: ");
+        string login = ReadLine("Р›РѕРіРёРЅ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ: ");
         int i = FindUser(users, login);
         if (i == -1) {
-            cout << "Пользователь не найден.\n";
+            cout << "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ.\n";
             return;
         }
         if (login == self) {
-            cout << "Нельзя удалить самого себя.\n";
+            cout << "РќРµР»СЊР·СЏ СѓРґР°Р»РёС‚СЊ СЃР°РјРѕРіРѕ СЃРµР±СЏ.\n";
             return;
         }
         cout << users[i] << "\n";
-        if (GetInt<int>("Удалить? (1 - да, 0 - нет): ", 0, 1) == 0) {
-            cout << "Удаление отменено.\n";
+        if (GetInt<int>("РЈРґР°Р»РёС‚СЊ? (1 - РґР°, 0 - РЅРµС‚): ", 0, 1) == 0) {
+            cout << "РЈРґР°Р»РµРЅРёРµ РѕС‚РјРµРЅРµРЅРѕ.\n";
             return;
         }
 
@@ -794,16 +794,16 @@ namespace payroll {
             users.insert(users.begin() + i, removed);
             throw;
         }
-        cout << "Пользователь удалён.\n";
+        cout << "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СѓРґР°Р»С‘РЅ.\n";
     }
 
     void UsersMenu(vector<User>& users, const string& self) {
         int choice = -1;
         while (choice != 0) {
-            PrintMenu("УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ",
-                { "1. Список пользователей", "2. Добавить пользователя", "3. Изменить пользователя",
-                 "4. Удалить пользователя", "0. Назад" });
-            choice = GetInt<int>("Выберите пункт: ", 0, 4);
+            PrintMenu("РЈРџР РђР’Р›Р•РќРР• РџРћР›Р¬Р—РћР’РђРўР•Р›РЇРњР",
+                { "1. РЎРїРёСЃРѕРє РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№", "2. Р”РѕР±Р°РІРёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ", "3. РР·РјРµРЅРёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ",
+                 "4. РЈРґР°Р»РёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ", "0. РќР°Р·Р°Рґ" });
+            choice = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 4);
             cout << "\n";
 
             try {
@@ -819,7 +819,7 @@ namespace payroll {
                 throw;
             }
             catch (const exception& e) {
-                cout << "\nОшибка: " << e.what() << "\n";
+                cout << "\nРћС€РёР±РєР°: " << e.what() << "\n";
             }
         }
     }
@@ -828,11 +828,11 @@ namespace payroll {
     void AdminMenu(vector<User>& users, string self, Repository<Employee>& staff) {
         int choice = -1;
         while (choice != 0) {
-            PrintMenu("МЕНЮ АДМИНИСТРАТОРА",
-                { "1. Просмотр сотрудников", "2. Добавить сотрудника", "3. Редактировать сотрудника",
-                 "4. Удалить сотрудника", "5. Поиск", "6. Сортировка", "7. Фильтрация",
-                 "8. Ведомость (отчёт)", "9. Ставка налога", "10. Пользователи", "0. Разлогиниться" });
-            choice = GetInt<int>("Выберите пункт: ", 0, 10);
+            PrintMenu("РњР•РќР® РђР”РњРРќРРЎРўР РђРўРћР Рђ",
+                { "1. РџСЂРѕСЃРјРѕС‚СЂ СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ", "2. Р”РѕР±Р°РІРёС‚СЊ СЃРѕС‚СЂСѓРґРЅРёРєР°", "3. Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ СЃРѕС‚СЂСѓРґРЅРёРєР°",
+                 "4. РЈРґР°Р»РёС‚СЊ СЃРѕС‚СЂСѓРґРЅРёРєР°", "5. РџРѕРёСЃРє", "6. РЎРѕСЂС‚РёСЂРѕРІРєР°", "7. Р¤РёР»СЊС‚СЂР°С†РёСЏ",
+                 "8. Р’РµРґРѕРјРѕСЃС‚СЊ (РѕС‚С‡С‘С‚)", "9. РЎС‚Р°РІРєР° РЅР°Р»РѕРіР°", "10. РџРѕР»СЊР·РѕРІР°С‚РµР»Рё", "0. Р Р°Р·Р»РѕРіРёРЅРёС‚СЊСЃСЏ" });
+            choice = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 10);
             cout << "\n";
 
             try {
@@ -877,7 +877,7 @@ namespace payroll {
                 throw;
             }
             catch (const exception& e) {
-                cout << "\nОшибка: " << e.what() << "\n";
+                cout << "\nРћС€РёР±РєР°: " << e.what() << "\n";
             }
         }
     }
@@ -886,10 +886,10 @@ namespace payroll {
     void UserMenu(vector<User>& users, int current, Repository<Employee>& staff) {
         int choice = -1;
         while (choice != 0) {
-            PrintMenu("МЕНЮ ПОЛЬЗОВАТЕЛЕЙ",
-                { "1. Просмотр сотрудников", "2. Поиск", "3. Сортировка", "4. Фильтрация",
-                 "5. Ведомость (отчёт)", "6. Сменить пароль", "0. Разлогиниться" });
-            choice = GetInt<int>("Выберите пункт: ", 0, 6);
+            PrintMenu("РњР•РќР® РџРћР›Р¬Р—РћР’РђРўР•Р›Р•Р™",
+                { "1. РџСЂРѕСЃРјРѕС‚СЂ СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ", "2. РџРѕРёСЃРє", "3. РЎРѕСЂС‚РёСЂРѕРІРєР°", "4. Р¤РёР»СЊС‚СЂР°С†РёСЏ",
+                 "5. Р’РµРґРѕРјРѕСЃС‚СЊ (РѕС‚С‡С‘С‚)", "6. РЎРјРµРЅРёС‚СЊ РїР°СЂРѕР»СЊ", "0. Р Р°Р·Р»РѕРіРёРЅРёС‚СЊСЃСЏ" });
+            choice = GetInt<int>("Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚: ", 0, 6);
             cout << "\n";
 
             try {
@@ -920,7 +920,7 @@ namespace payroll {
                 throw;
             }
             catch (const exception& e) {
-                cout << "\nОшибка: " << e.what() << "\n";
+                cout << "\nРћС€РёР±РєР°: " << e.what() << "\n";
             }
         }
     }

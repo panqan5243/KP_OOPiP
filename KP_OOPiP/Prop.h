@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
@@ -16,11 +16,11 @@ namespace payroll {
     const string EMPLOYEES_FILE = "employees.txt";
     const string REPORT_FILE = "report.txt";
 
-    // Ввод
+    // Р’РІРѕРґ
     string ReadLine(const string& prompt);
 
-    // Ввод числа любого типа (int, double, ...) в диапазоне [lo, hi]; повторяет запрос до верного ввода.
-    // Шаблон должен лежать в заголовке: компилятор создаёт нужный вариант в месте вызова.
+    // Р’РІРѕРґ С‡РёСЃР»Р° Р»СЋР±РѕРіРѕ С‚РёРїР° (int, double, ...) РІ РґРёР°РїР°Р·РѕРЅРµ [lo, hi]; РїРѕРІС‚РѕСЂСЏРµС‚ Р·Р°РїСЂРѕСЃ РґРѕ РІРµСЂРЅРѕРіРѕ РІРІРѕРґР°.
+    // РЁР°Р±Р»РѕРЅ РґРѕР»Р¶РµРЅ Р»РµР¶Р°С‚СЊ РІ Р·Р°РіРѕР»РѕРІРєРµ: РєРѕРјРїРёР»СЏС‚РѕСЂ СЃРѕР·РґР°С‘С‚ РЅСѓР¶РЅС‹Р№ РІР°СЂРёР°РЅС‚ РІ РјРµСЃС‚Рµ РІС‹Р·РѕРІР°.
     template <typename T>
     T GetInt(const string& prompt, T lo = numeric_limits<T>::lowest(), T hi = numeric_limits<T>::max()) {
         while (true) {
@@ -28,20 +28,20 @@ namespace payroll {
             replace(s.begin(), s.end(), ',', '.');  // 7,5 -> 7.5
             istringstream iss(s);
             T v = T();
-            if ((iss >> v) && iss.peek() == char_traits<char>::eof() && v >= lo && v <= hi) return v;  // eof: после числа нет лишних символов
+            if ((iss >> v) && iss.peek() == char_traits<char>::eof() && v >= lo && v <= hi) return v;  // eof: РїРѕСЃР»Рµ С‡РёСЃР»Р° РЅРµС‚ Р»РёС€РЅРёС… СЃРёРјРІРѕР»РѕРІ
             if (lo == numeric_limits<T>::lowest() && hi == numeric_limits<T>::max()) {
-                cout << "Ошибка. Введите число.\n";
+                cout << "РћС€РёР±РєР°. Р’РІРµРґРёС‚Рµ С‡РёСЃР»Рѕ.\n";
             }
             else {
-                ostringstream range;  // fixed: чтобы 1000000.0 не печаталось как 1e+06
-                range << fixed << setprecision(2) << lo << " до " << hi;
-                cout << "Ошибка. Введите число от " << range.str() << ".\n";
+                ostringstream range;  // fixed: С‡С‚РѕР±С‹ 1000000.0 РЅРµ РїРµС‡Р°С‚Р°Р»РѕСЃСЊ РєР°Рє 1e+06
+                range << fixed << setprecision(2) << lo << " РґРѕ " << hi;
+                cout << "РћС€РёР±РєР°. Р’РІРµРґРёС‚Рµ С‡РёСЃР»Рѕ РѕС‚ " << range.str() << ".\n";
             }
         }
     }
 
-    // Запрос значения с повторением, пока apply (обычно сеттер) не примет его без ValidationException.
-    // canKeep: пустая строка оставляет прежнее значение (при редактировании).
+    // Р—Р°РїСЂРѕСЃ Р·РЅР°С‡РµРЅРёСЏ СЃ РїРѕРІС‚РѕСЂРµРЅРёРµРј, РїРѕРєР° apply (РѕР±С‹С‡РЅРѕ СЃРµС‚С‚РµСЂ) РЅРµ РїСЂРёРјРµС‚ РµРіРѕ Р±РµР· ValidationException.
+    // canKeep: РїСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР° РѕСЃС‚Р°РІР»СЏРµС‚ РїСЂРµР¶РЅРµРµ Р·РЅР°С‡РµРЅРёРµ (РїСЂРё СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёРё).
     template <typename F>
     void AskValue(const string& prompt, bool canKeep, F apply) {
         while (true) {
@@ -59,53 +59,53 @@ namespace payroll {
         }
     }
 
-    // Вывод
+    // Р’С‹РІРѕРґ
     void PrintMenu(const string& title, const vector<string>& items);
     string RoleName(int role);
     string Money(double v);
-    inline double Round2(double v) { return round(v * 100.0) / 100.0; }  // округление до копеек
-    void PrintTable(const vector<Employee*>& list, ostream& os = cout);  // таблица или "Записей нет."
-    void PrintCard(const Employee& e);               // подробная карточка
-    void ShowAll(const Repository<Employee>& staff); // все записи по возрастанию ID
+    inline double Round2(double v) { return round(v * 100.0) / 100.0; }  // РѕРєСЂСѓРіР»РµРЅРёРµ РґРѕ РєРѕРїРµРµРє
+    void PrintTable(const vector<Employee*>& list, ostream& os = cout);  // С‚Р°Р±Р»РёС†Р° РёР»Рё "Р—Р°РїРёСЃРµР№ РЅРµС‚."
+    void PrintCard(const Employee& e);               // РїРѕРґСЂРѕР±РЅР°СЏ РєР°СЂС‚РѕС‡РєР°
+    void ShowAll(const Repository<Employee>& staff); // РІСЃРµ Р·Р°РїРёСЃРё РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ ID
 
-    // Сотрудники в строках файла
-    unique_ptr<Employee> ParseEmployee(const string& line);  // тип определяется по первому полю
+    // РЎРѕС‚СЂСѓРґРЅРёРєРё РІ СЃС‚СЂРѕРєР°С… С„Р°Р№Р»Р°
+    unique_ptr<Employee> ParseEmployee(const string& line);  // С‚РёРї РѕРїСЂРµРґРµР»СЏРµС‚СЃСЏ РїРѕ РїРµСЂРІРѕРјСѓ РїРѕР»СЋ
 
-    // Действия над сотрудниками (с сохранением в файл)
-    void InputEmployee(Employee& e, bool edit);  // edit: пустой ввод оставляет прежнее значение
+    // Р”РµР№СЃС‚РІРёСЏ РЅР°Рґ СЃРѕС‚СЂСѓРґРЅРёРєР°РјРё (СЃ СЃРѕС…СЂР°РЅРµРЅРёРµРј РІ С„Р°Р№Р»)
+    void InputEmployee(Employee& e, bool edit);  // edit: РїСѓСЃС‚РѕР№ РІРІРѕРґ РѕСЃС‚Р°РІР»СЏРµС‚ РїСЂРµР¶РЅРµРµ Р·РЅР°С‡РµРЅРёРµ
     void AddEmployee(Repository<Employee>& staff);
     void EditEmployee(Repository<Employee>& staff);
     void DeleteEmployee(Repository<Employee>& staff);
-    void ReportEmployees(const Repository<Employee>& staff);  // ведомость на экран и в report.txt
-    void TaxRateMenu(const Repository<Employee>& staff);       // показать правила налога и сменить базовую ставку
+    void ReportEmployees(const Repository<Employee>& staff);  // РІРµРґРѕРјРѕСЃС‚СЊ РЅР° СЌРєСЂР°РЅ Рё РІ report.txt
+    void TaxRateMenu(const Repository<Employee>& staff);       // РїРѕРєР°Р·Р°С‚СЊ РїСЂР°РІРёР»Р° РЅР°Р»РѕРіР° Рё СЃРјРµРЅРёС‚СЊ Р±Р°Р·РѕРІСѓСЋ СЃС‚Р°РІРєСѓ
 
-    // Поиск, сортировка, фильтрация (только чтение)
+    // РџРѕРёСЃРє, СЃРѕСЂС‚РёСЂРѕРІРєР°, С„РёР»СЊС‚СЂР°С†РёСЏ (С‚РѕР»СЊРєРѕ С‡С‚РµРЅРёРµ)
     void SearchEmployees(const Repository<Employee>& staff);
     void SortEmployees(const Repository<Employee>& staff);
     void FilterEmployees(const Repository<Employee>& staff);
 
-    // Файл сотрудников: первая строка rate;<ставка налога>, далее по строке на сотрудника
-    bool LoadEmployees(Repository<Employee>& staff, const string& filename);  // false, если файла ещё нет
+    // Р¤Р°Р№Р» СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ: РїРµСЂРІР°СЏ СЃС‚СЂРѕРєР° rate;<СЃС‚Р°РІРєР° РЅР°Р»РѕРіР°>, РґР°Р»РµРµ РїРѕ СЃС‚СЂРѕРєРµ РЅР° СЃРѕС‚СЂСѓРґРЅРёРєР°
+    bool LoadEmployees(Repository<Employee>& staff, const string& filename);  // false, РµСЃР»Рё С„Р°Р№Р»Р° РµС‰С‘ РЅРµС‚
     void SaveEmployees(const Repository<Employee>& staff, const string& filename);
 
-    // Хеширование
+    // РҐРµС€РёСЂРѕРІР°РЅРёРµ
     unsigned long long HashPassword(const string& password, const string& login);
 
-    // Пользователи
+    // РџРѕР»СЊР·РѕРІР°С‚РµР»Рё
     bool IsValidLogin(const string& login);
-    bool IsValidPassword(const string& password);                  // 4-20 символов
-    int FindUser(const vector<User>& users, const string& login);  // индекс или -1
-    bool RegisterUser(vector<User>& users);                        // true, если пользователь создан
-    int LoginUser(const vector<User>& users);                      // индекс или -1
-    void ChangePassword(vector<User>& users, int current);         // смена пароля текущего пользователя
+    bool IsValidPassword(const string& password);                  // 4-20 СЃРёРјРІРѕР»РѕРІ
+    int FindUser(const vector<User>& users, const string& login);  // РёРЅРґРµРєСЃ РёР»Рё -1
+    bool RegisterUser(vector<User>& users);                        // true, РµСЃР»Рё РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЃРѕР·РґР°РЅ
+    int LoginUser(const vector<User>& users);                      // РёРЅРґРµРєСЃ РёР»Рё -1
+    void ChangePassword(vector<User>& users, int current);         // СЃРјРµРЅР° РїР°СЂРѕР»СЏ С‚РµРєСѓС‰РµРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
 
-    // Файл пользователей
-    bool LoadUsers(vector<User>& users, const string& filename);   // false, если файла ещё нет
+    // Р¤Р°Р№Р» РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№
+    bool LoadUsers(vector<User>& users, const string& filename);   // false, РµСЃР»Рё С„Р°Р№Р»Р° РµС‰С‘ РЅРµС‚
     void SaveUsers(const vector<User>& users, const string& filename);
 
-    // Меню после входа
-    void AdminMenu(vector<User>& users, string self, Repository<Employee>& staff);  // self - логин вошедшего
-    void UsersMenu(vector<User>& users, const string& self);  // управление пользователями (только администратор)
+    // РњРµРЅСЋ РїРѕСЃР»Рµ РІС…РѕРґР°
+    void AdminMenu(vector<User>& users, string self, Repository<Employee>& staff);  // self - Р»РѕРіРёРЅ РІРѕС€РµРґС€РµРіРѕ
+    void UsersMenu(vector<User>& users, const string& self);  // СѓРїСЂР°РІР»РµРЅРёРµ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏРјРё (С‚РѕР»СЊРєРѕ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ)
     void UserMenu(vector<User>& users, int current, Repository<Employee>& staff);
 
 }  // namespace payroll
